@@ -390,6 +390,7 @@ function formatDate(dateString) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 12px;
+  min-height: 140px;
 }
 
 .category-btn {
@@ -431,6 +432,10 @@ function formatDate(dateString) {
   padding: 24px;
   text-align: center;
   transition: border-color 0.2s ease;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .image-upload:hover {

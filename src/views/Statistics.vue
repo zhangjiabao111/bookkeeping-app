@@ -346,15 +346,18 @@ function formatCurrency(amount) {
 .period-selector {
   flex-wrap: wrap;
   align-items: center;
+  min-height: 40px;
 }
 
 .stats-overview {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
+  min-height: 100px;
 }
 
 .stat-card {
+  min-height: 80px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 

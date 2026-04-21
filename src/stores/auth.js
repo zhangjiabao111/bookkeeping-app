@@ -53,19 +53,6 @@ export const useAuthStore = defineStore('auth', () => {
     users.push(newUser)
     localStorage.setItem('users', JSON.stringify(users))
     
-    const userData = {
-      id: newUser.id,
-      username: newUser.username,
-      email: newUser.email
-    }
-    const newToken = `token_${Date.now()}_${Math.random().toString(36).substr(2)}`
-    
-    user.value = userData
-    token.value = newToken
-    
-    localStorage.setItem('user', JSON.stringify(userData))
-    localStorage.setItem('token', newToken)
-    
     const defaultCategories = [
       { id: '1', name: '餐饮', type: 'expense', icon: '🍽️', color: '#ff6b6b', userId: newUser.id },
       { id: '2', name: '交通', type: 'expense', icon: '🚗', color: '#4ecdc4', userId: newUser.id },
@@ -84,7 +71,7 @@ export const useAuthStore = defineStore('auth', () => {
     const existingCategories = JSON.parse(localStorage.getItem('categories') || '[]')
     localStorage.setItem('categories', JSON.stringify([...existingCategories, ...defaultCategories]))
     
-    return { success: true, message: '注册成功' }
+    return { success: true, message: '注册成功，请登录' }
   }
 
   function logout() {

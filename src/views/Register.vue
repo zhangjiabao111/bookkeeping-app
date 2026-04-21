@@ -111,7 +111,7 @@ async function handleRegister() {
     )
     
     if (result.success) {
-      router.push('/')
+      router.push('/login')
     } else {
       errorMessage.value = result.message
     }
