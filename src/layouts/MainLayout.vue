@@ -7,7 +7,7 @@
           <span class="logo-text">记账应用</span>
         </div>
         <nav class="nav">
-          <router-link to="/" class="nav-item" active-class="active">仪表盘</router-link>
+          <router-link to="/" class="nav-item" exact active-class="active">仪表盘</router-link>
           <router-link to="/records" class="nav-item" active-class="active">记账</router-link>
           <router-link to="/statistics" class="nav-item" active-class="active">统计</router-link>
           <router-link to="/calendar" class="nav-item" active-class="active">日历</router-link>
@@ -88,16 +88,20 @@ function logout() {
 
 .nav {
   display: flex;
-  gap: 24px;
+  gap: 0;
+  align-items: center;
 }
 
 .nav-item {
   text-decoration: none;
   color: var(--text-secondary);
   font-size: 14px;
-  padding: 8px 0;
+  padding: 8px 16px;
   position: relative;
   transition: color 0.2s ease;
+  text-align: center;
+  min-width: 56px;
+  white-space: nowrap;
 }
 
 .nav-item:hover {
