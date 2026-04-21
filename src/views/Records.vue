@@ -60,15 +60,19 @@
                 :key="category.id"
                 type="button"
                 class="category-btn"
-                :class="{ active: form.categoryId === category.id }"
-                :style="{
+                :class="{ 
+                  active: form.categoryId === category.id,
+                  'is-placeholder': category.isPlaceholder
+                }"
+                :style="category.isPlaceholder ? {} : {
                   backgroundColor: form.categoryId === category.id ? category.color + '20' : 'var(--bg-color)',
                   borderColor: form.categoryId === category.id ? category.color : 'var(--border-color)'
                 }"
-                @click="selectCategory(category)"
+                :disabled="category.isPlaceholder"
+                @click="!category.isPlaceholder && selectCategory(category)"
               >
-                <span class="category-icon">{{ category.icon }}</span>
-                <span class="category-name">{{ category.name }}</span>
+                <span v-if="!category.isPlaceholder" class="category-icon">{{ category.icon }}</span>
+                <span v-if="!category.isPlaceholder" class="category-name">{{ category.name }}</span>
               </button>
             </div>
           </div>
@@ -226,9 +230,21 @@ const errorMessage = ref('')
 const successMessage = ref('')
 
 const currentCategories = computed(() => {
-  return form.value.type === 'income' 
+  const categories = form.value.type === 'income' 
     ? categoriesStore.incomeCategories 
     : categoriesStore.expenseCategories
+  
+  const result = [...categories]
+  while (result.length < 8) {
+    result.push({
+      id: `placeholder_${result.length}`,
+      name: '',
+      icon: '',
+      color: '',
+      isPlaceholder: true
+    })
+  }
+  return result
 })
 
 watch(form.value.type, () => {
@@ -389,9 +405,10 @@ function formatDate(dateString) {
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   gap: 12px;
-  min-height: 160px;
-  align-content: start;
+  height: 176px;
+  align-content: stretch;
 }
 
 .category-btn {
@@ -405,6 +422,14 @@ function formatDate(dateString) {
   background-color: var(--bg-color);
   cursor: pointer;
   transition: all 0.2s ease;
+  min-height: 82px;
+}
+
+.category-btn.is-placeholder {
+  visibility: hidden;
+  cursor: default;
+  border: none;
+  background: transparent;
 }
 
 .category-btn:hover {
@@ -433,10 +458,11 @@ function formatDate(dateString) {
   padding: 24px;
   text-align: center;
   transition: border-color 0.2s ease;
-  min-height: 100px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .image-upload:hover {
@@ -471,12 +497,14 @@ function formatDate(dateString) {
 .image-preview {
   position: relative;
   display: inline-block;
+  max-height: 80px;
 }
 
 .preview-img {
-  max-width: 200px;
-  max-height: 200px;
+  max-width: 120px;
+  max-height: 80px;
   border-radius: var(--radius-sm);
+  object-fit: contain;
 }
 
 .remove-image {
