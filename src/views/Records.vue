@@ -388,9 +388,10 @@ function formatDate(dateString) {
 
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  min-height: 140px;
+  min-height: 160px;
+  align-content: start;
 }
 
 .category-btn {

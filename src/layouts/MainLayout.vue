@@ -7,13 +7,55 @@
           <span class="logo-text">记账应用</span>
         </div>
         <nav class="nav">
-          <router-link to="/" class="nav-item" exact active-class="active">仪表盘</router-link>
-          <router-link to="/records" class="nav-item" active-class="active">记账</router-link>
-          <router-link to="/statistics" class="nav-item" active-class="active">统计</router-link>
-          <router-link to="/calendar" class="nav-item" active-class="active">日历</router-link>
-          <router-link to="/categories" class="nav-item" active-class="active">分类</router-link>
-          <router-link to="/backup" class="nav-item" active-class="active">备份</router-link>
-          <router-link to="/settings" class="nav-item" active-class="active">设置</router-link>
+          <router-link
+            to="/"
+            class="nav-item"
+            :class="{ active: isActive('/') }"
+          >
+            仪表盘
+          </router-link>
+          <router-link
+            to="/records"
+            class="nav-item"
+            :class="{ active: isActive('/records') }"
+          >
+            记账
+          </router-link>
+          <router-link
+            to="/statistics"
+            class="nav-item"
+            :class="{ active: isActive('/statistics') }"
+          >
+            统计
+          </router-link>
+          <router-link
+            to="/calendar"
+            class="nav-item"
+            :class="{ active: isActive('/calendar') }"
+          >
+            日历
+          </router-link>
+          <router-link
+            to="/categories"
+            class="nav-item"
+            :class="{ active: isActive('/categories') }"
+          >
+            分类
+          </router-link>
+          <router-link
+            to="/backup"
+            class="nav-item"
+            :class="{ active: isActive('/backup') }"
+          >
+            备份
+          </router-link>
+          <router-link
+            to="/settings"
+            class="nav-item"
+            :class="{ active: isActive('/settings') }"
+          >
+            设置
+          </router-link>
         </nav>
         <div class="header-actions">
           <button class="btn btn-sm btn-outline" @click="toggleTheme">
@@ -38,11 +80,20 @@
 <script setup>
 import { useAuthStore } from '../stores/auth'
 import { useThemeStore } from '../stores/theme'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
+import { computed } from 'vue'
 
 const authStore = useAuthStore()
 const themeStore = useThemeStore()
 const router = useRouter()
+const route = useRoute()
+
+function isActive(path) {
+  if (path === '/') {
+    return route.path === '/' || route.path === ''
+  }
+  return route.path === path || route.path.startsWith(path + '/')
+}
 
 function toggleTheme() {
   themeStore.toggleTheme()
@@ -90,6 +141,7 @@ function logout() {
   display: flex;
   gap: 0;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .nav-item {
@@ -102,6 +154,7 @@ function logout() {
   text-align: center;
   min-width: 56px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-item:hover {
@@ -126,6 +179,7 @@ function logout() {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-shrink: 0;
 }
 
 .user-info {
